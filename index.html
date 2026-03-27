@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Retro Pixel Editor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+<div id="app-container">
+
+    <header id="header">
+        <h1>RetroPixel Editor</h1>
+        <!--<p class="subtitle">Pixel art + animation tool (TIC‑80 inspired)</p>-->
+    </header>
+
+    <div id="main-layout">
+
+        <!-- LEFT PANEL - Tools + Color -->
+        <section id="tools-panel">
+            <h2 class="panel-title">Tools</h2>
+
+            <div class="tool-group">
+
+                <div class="tool-button-row">
+                    <button class="tool-button" data-tool="pencil">Pencil</button>
+                    <div id="current-color-preview"></div>
+                    <input type="color" id="color-picker" style="display:none;">
+                </div>
+
+                <button class="tool-button" data-tool="eraser">Eraser</button>
+                <button class="tool-button" data-tool="fill">Fill</button>
+                <button class="tool-button" data-tool="eyedropper">Eyedropper</button>
+
+            </div>
+
+            <h2 class="panel-title">Mirroring</h2>
+            <div class="tool-group">
+                <button class="tool-button" data-tool="mirror-h">Mirror H</button>
+                <button class="tool-button" data-tool="mirror-v">Mirror V</button>
+            </div>
+
+            <h2 class="panel-title">Canvas</h2>
+            <div class="tool-group">
+                <label>Sprite Size:</label>
+                <select id="sprite-size">
+                    <option value="8">8×8</option>
+                    <option value="16" selected>16×16</option>
+                    <option value="32">32×32</option>
+                </select>
+
+                <label>Zoom:</label>
+                <select id="zoom">
+                    <option value="20">20×</option>
+                    <option value="30">30×</option>
+                    <option value="40" selected>40×</option>
+                    <option value="50">50×</option>
+                </select>
+
+                <button id="toggle-grid">Toggle Grid</button>
+                <button id="clear-canvas">Clear</button>
+            </div>
+
+            <h2 class="panel-title">Color</h2>
+            <div id="palette-category-select">
+                <label>Category:</label>
+                <select id="palette-category">
+                    <option value="consoles">Consoles</option>
+                    <option value="fantasy">Fantasy</option>
+                    <option value="mono">Monochrome</option>
+                </select>
+            </div>
+
+            <div id="palette-container"></div>
+
+            <h2 class="panel-title">File</h2>
+            <div class="tool-group">
+                <label>Import PNG:</label>
+                <input type="file" id="import-png" accept="image/png" />
+
+                <button id="export-png">Export PNG</button>
+
+                <label>Export Scale:</label>
+                <select id="export-scale">
+                    <option value="1">1×</option>
+                    <option value="4" selected>4×</option>
+                    <option value="8">8×</option>
+                    <option value="16">16×</option>
+                </select>
+            </div>
+
+        </section>
+
+        <!-- CENTER PANEL - Pixel Canvas -->
+        <section id="canvas-panel">
+            <h2 class="panel-title">Canvas</h2>
+            
+            <div id="canvas-wrapper">
+
+            <div id="undo-redo-bar">
+                <button id="undo-btn">⟲</button>
+                <button id="redo-btn">⟳</button>
+            </div>
+
+    <div id="pixel-canvas"></div>
+</div>
+
+        </section>
+
+        <!-- RIGHT PANEL - Animation -->
+        <section id="timeline-panel">
+
+            <h2 class="panel-title">Animation</h2>
+            <div class="tool-group">
+                <button id="add-frame">Add Frame</button>
+                <button id="duplicate-frame">Duplicate Frame</button>
+                <button id="delete-frame">Delete Frame</button>
+
+                <label>FPS:</label>
+                <input type="number" id="fps" min="1" max="30" value="6" />
+
+                <button id="play-animation">Play</button>
+                <button id="stop-animation">Stop</button>
+
+                <button id="export-gif">Export GIF</button>
+                <button id="export-spritesheet">Export Sprite Sheet</button>
+            </div>
+
+            <h2 class="panel-title">Frames</h2>
+            <div id="timeline-list"></div>
+
+        </section>
+
+    </div>
+
+</div>
+
+<canvas id="hidden-canvas"></canvas>
+
+<script src="script.js"></script>
+</body>
+</html>
